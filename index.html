@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="theme-color"
+        content="#090714"
+    >
+
+    <title>A Little Fairytale ✨</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div class="background" aria-hidden="true">
+        <div class="stars"></div>
+        <div class="nebula nebula-one"></div>
+        <div class="nebula nebula-two"></div>
+    </div>
+
+    <!-- Canvas for magical particles -->
+    <canvas
+        id="particleCanvas"
+        aria-hidden="true"
+    ></canvas>
+
+    <!-- =====================================
+     BACKGROUND MUSIC
+====================================== -->
+
+<audio
+    id="backgroundMusic"
+    loop
+    preload="auto"
+>
+    <source
+        src="bettertogether.mp3"
+        type="audio/mpeg"
+    >
+</audio>
+
+<!-- =====================================
+     MUSIC CONTROL
+====================================== -->
+
+<button
+    id="musicToggle"
+    class="music-toggle"
+    type="button"
+    aria-label="Mute background music"
+    aria-pressed="false"
+>
+    🔊
+</button>
+
+    <!-- =========================================
+         MAIN APPLICATION
+    ========================================== -->
+
+    <main id="app">
+
+
+        <!-- =====================================
+             PHASE 1A — HEART INTRO
+        ====================================== -->
+
+        <section
+            id="heartScreen"
+            class="screen active"
+            aria-labelledby="introTitle"
+        >
+            <div class="intro-content">
+
+                <p class="eyebrow">
+                    A little something for the prettiest Casino dealer I know...
+                </p>
+
+                <h1 id="introTitle">
+                    I made a little story just for you<br>
+                    <br>Meier
+                </h1>
+
+                <p class="intro-message">
+                    But every story<br>
+                    has to begin somewhere.
+                </p>
+
+                <!-- Heart interaction -->
+
+                <button
+                    id="magicHeart"
+                    class="magic-heart"
+                    type="button"
+                    aria-label="Tap the magical heart to begin"
+                >
+                    <span class="heart-glow"></span>
+
+                    <span class="heart">
+                        ♥
+                    </span>
+
+                    <span class="heart-ring ring-one"></span>
+                    <span class="heart-ring ring-two"></span>
+
+                </button>
+
+                <p class="tap-hint">
+                    Tap the heart
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             PHASE 1B — PASSWORD
+        ====================================== -->
+
+        <section
+            id="passwordScreen"
+            class="screen"
+            aria-labelledby="passwordTitle"
+            aria-hidden="true"
+        >
+            <div class="password-content">
+
+                <div class="password-icon">
+                    🔐
+                </div>
+
+                <p class="eyebrow">
+                    A tiny secret
+                </p>
+
+                <h2 id="passwordTitle">
+                    Every story<br>
+                    has a secret.
+                </h2>
+
+                <p class="password-message">
+                    If you know the magic word,<br>
+                    the story can begin.
+                </p>
+
+                <form
+                    id="passwordForm"
+                    class="password-form"
+                >
+                    <label
+                        for="passwordInput"
+                        class="sr-only"
+                    >
+                        Enter the magic word
+                    </label>
+
+                    <input
+                        id="passwordInput"
+                        type="password"
+                        autocomplete="off"
+                        placeholder="Enter the magic word"
+                        maxlength="30"
+                    >
+                    <button
+                        id="unlockButton"
+                        type="submit"
+                    >
+                        Unlock the story
+                        <span>✨</span>
+                    </button>
+
+                </form>
+
+                <p
+                    id="passwordFeedback"
+                    class="password-feedback"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+                <button
+                    id="backToHeart"
+                    class="back-button"
+                    type="button"
+                >
+                    ← Go back
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+     PHASE 2 — STORYBOOK
+====================================== -->
+
+<section
+    id="bookScreen"
+    class="screen"
+    aria-labelledby="bookTitle"
+    aria-hidden="true"
+>
+    <div class="book-content">
+
+        <!-- Book heading -->
+
+        <div class="book-heading">
+
+            <p class="eyebrow">
+                Dealer
+            </p>
+
+            <h2 id="bookTitle">
+                Meier
+            </h2>
+
+        </div>
+
+        <!-- =================================
+             STORYBOOK
+        ================================== -->
+
+        <div
+            id="storybook"
+            class="storybook"
+        >
+            <!-- Book cover -->
+
+            <div
+                id="bookCover"
+                class="book-cover"
+            >
+                <div class="cover-decoration">
+                    ✦
+                </div>
+
+                <h3>
+                    A Little<br>
+                    Story
+                </h3>
+
+                <div class="cover-heart">
+                    ♥
+                </div>
+
+                <p class="cover-hint">
+                    Tap to open
+                </p>
+
+            </div>
+
+            <!-- Story page -->
+
+            <div
+                id="storyPage"
+                class="story-page"
+            >
+                <div class="page-inner">
+
+                    <div class="page-top">
+
+                        <span
+                            id="chapterLabel"
+                            class="chapter-label"
+                        >
+                            Chapter 1
+                        </span>
+
+    <div id="bookFinalOptions" class="book-final-options" aria-hidden="true">
+
+    <button id="openLetterButton" class="final-option-button letter-option" type="button">
+        <span>💌</span>
+    </button>
+
+    <button id="openCasinoButton" class="final-option-button casino-option" type="button">
+        <span>♣️</span>
+    </button>
+
+    <button id="openBlackjackButton" class="final-option-button blackjack-option" type="button">
+        <span>♠️</span>
+    </button>
+
+</div>
+
+                        <span
+                            id="pageCounter"
+                            class="page-counter"
+                        >
+                            1 / 20
+                        </span>
+
+                    </div>
+
+                    <div class="story-body">
+
+                        <div
+                            id="storyIcon"
+                            class="story-icon"
+                        >
+                            ✨
+                        </div>
+
+                        <h3
+                            id="storyTitle"
+                            class="story-title"
+                        >                            
+                        </h3>
+
+                        <div class="story-divider">
+                            ✦
+                        </div>
+
+                        <p
+                            id="storyText"
+                            class="story-text"
+                        >
+                        </p>
+
+                    </div>
+
+                    <div class="page-bottom">
+
+                        <button
+                            id="previousPage"
+                            class="page-button"
+                            type="button"
+                            aria-label="Previous page"
+                        >
+                            ←
+                        </button>
+
+                        <span
+                            class="page-dots"
+                            id="pageDots"
+                        ></span>
+
+                        <button
+                            id="nextPage"
+                            class="page-button"
+                            type="button"
+                            aria-label="Next page"
+                        >
+                            →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Instruction -->
+
+        <p
+            id="bookInstruction"
+            class="book-instruction"
+        >
+            Tap the book to begin
+        </p>
+
+        <!-- Back to password -->
+
+        <button
+            id="backToPassword"
+            class="back-button"
+            type="button"
+        >
+            ← Go back
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     BONUS — CASINO ANIMATION
+====================================== -->
+<section
+    id="casinoScreen"
+    class="screen"
+    aria-hidden="true"
+>
+    <div class="casino-content">
+
+        <div class="casino-table">
+            <div class="casino-glow"></div>
+
+            <div class="casino-deck" id="casinoDeck">
+                <div class="casino-card deck-card"></div>
+                <div class="casino-card deck-card"></div>
+                <div class="casino-card deck-card"></div>
+            </div>
+
+            <div class="dealt-cards" id="dealtCards">
+
+    <div class="casino-card playing-card card-one">
+        <div class="card-corner top-left">
+            <span class="card-rank">8</span>
+            <span class="card-suit">♥</span>
+        </div>
+
+        <span class="card-center-suit">♥</span>
+
+        <div class="card-corner bottom-right">
+            <span class="card-rank">8</span>
+            <span class="card-suit">♥</span>
+        </div>
+    </div>
+
+    <div class="casino-card playing-card card-two">
+        <div class="card-corner top-left">
+            <span class="card-rank">K</span>
+            <span class="card-suit">♠</span>
+        </div>
+
+        <span class="card-center-suit">♠</span>
+
+        <div class="card-corner bottom-right">
+            <span class="card-rank">K</span>
+            <span class="card-suit">♠</span>
+        </div>
+    </div>
+
+    <div class="casino-card playing-card card-three">
+        <div class="card-corner top-left">
+            <span class="card-rank">10</span>
+            <span class="card-suit">♦</span>
+        </div>
+
+        <span class="card-center-suit">♦</span>
+
+        <div class="card-corner bottom-right">
+            <span class="card-rank">10</span>
+            <span class="card-suit">♦</span>
+        </div>
+    </div>
+
+    <div class="casino-card playing-card card-four">
+        <div class="card-corner top-left">
+            <span class="card-rank">A</span>
+            <span class="card-suit">♣</span>
+        </div>
+
+        <span class="card-center-suit">♣</span>
+
+        <div class="card-corner bottom-right">
+            <span class="card-rank">A</span>
+            <span class="card-suit">♣</span>
+        </div>
+    </div>
+
+</div>
+
+            <div class="casino-chips">
+
+    <span class="chip chip-one">
+        <span class="chip-value">25</span>
+    </span>
+
+    <span class="chip chip-two">
+        <span class="chip-value">50</span>
+    </span>
+
+    <span class="chip chip-three">
+        <span class="chip-value">100</span>
+    </span>
+
+    <span class="chip chip-four">
+        <span class="chip-value">500</span>
+    </span>
+
+    <span class="chip chip-five">
+        <span class="chip-value">1k</span>
+    </span>
+
+</div>
+
+            <div class="casino-sparkles">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+            </div>
+        </div>
+
+        <button
+            id="casinoBack"
+            class="casino-back"
+            type="button"
+        >
+            ← Back to the book
+        </button>
+
+    </div>
+</section>
+
+<!-- =========================================
+     BLACKJACK SCREEN
+========================================= -->
+
+<div id="blackjackScreen" class="screen game-screen">
+
+    <div class="blackjack-table">
+
+        <div class="blackjack-header">
+            <div class="blackjack-title">BLACKJACK</div>
+            <div class="blackjack-subtitle">Dealer Meier • D'heights</div>
+        </div>
+
+        <!-- Dealer -->
+        <div class="blackjack-area dealer-area">
+            <div class="hand-title">DEALER</div>
+
+            <div id="blackjackDealerCards" class="blackjack-cards">
+                <!-- Cards will appear here -->
+            </div>
+
+            <div id="blackjackDealerScore" class="hand-score"></div>
+        </div>
+
+        <!-- Player -->
+        <div class="blackjack-area player-area">
+            <div class="hand-title">PLAYER</div>
+
+            <div id="blackjackPlayerCards" class="blackjack-cards">
+                <!-- Cards will appear here -->
+            </div>
+
+            <div id="blackjackPlayerScore" class="hand-score"></div>
+        </div>
+
+        <!-- Message -->
+        <div id="blackjackMessage" class="blackjack-message">
+            Place your bet
+        </div>
+
+        <!-- Chips -->
+        <div class="blackjack-chips">
+
+            <button class="blackjack-chip" data-value="25">
+                25
+            </button>
+
+            <button class="blackjack-chip" data-value="50">
+                50
+            </button>
+
+            <button class="blackjack-chip" data-value="100">
+                100
+            </button>
+
+            <button class="blackjack-chip" data-value="500">
+                500
+            </button>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="blackjack-controls">
+
+            <button id="blackjackDeal" class="blackjack-control">
+                DEAL
+            </button>
+
+            <button id="blackjackHit" class="blackjack-control" disabled>
+                HIT
+            </button>
+
+            <button id="blackjackStand" class="blackjack-control" disabled>
+                STAND
+            </button>
+
+        </div>
+
+        <button id="blackjackBack" class="game-back-button">
+            ← Back to the book
+        </button>
+
+    </div>
+
+</div>
+
+    <!-- =====================================
+     PHASE 4 — LOVE LETTER
+====================================== -->
+
+<section
+    id="letterScreen"
+    class="screen"
+    aria-labelledby="letterTitle"
+    aria-hidden="true"
+>
+    <div class="letter-content">
+
+        <!-- Decorative stars -->
+
+        <div class="letter-stars">
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+        </div>
+
+        <!-- Letter -->
+
+        <div
+            id="loveLetter"
+            class="love-letter"
+        >
+            <div class="letter-paper">
+
+                <div class="letter-paper-inner">
+
+                    <p class="letter-date">
+                         zia
+                    </p>
+
+                    <h2 id="letterTitle">
+                        🦋🌸
+                    </h2>
+
+                    <div class="letter-divider">
+                        ✦
+                    </div>
+
+                    <!--
+                        CHANGE THIS TEXT
+                        TO YOUR OWN MESSAGE
+                    -->
+
+                    <div
+                        id="letterMessage"
+                        class="letter-message"
+                    >
+                        <p>
+                        
+                        </p>
+
+                     <p>08-05-26</p><p>✨ Charaaaan....✨</p><p>Ngayon mo lang nakita to? Nubayan Hahaha... Di mo naman siguro inisip na ampao rain to pagbukas mo no.</p><p>Anyway, Congratulations...You just finished reading a website that probably has more effort than my college thesis haha</p><p>Yun lang </p><p>Get home safe pretty</p><p>Bye!</p>
+                     <p>______________________________</p><p>08-06-26</p><p>Hi,</p><p>Di ko alam kung kelan mo to mababasa pero enjoy your off muna 2 days din yan no . <p>Get some sleep, eat something nice and enjoy a day without cards. Deserve mo yan</p>Kita kits sa morning shift haha</p><p>Take care always pretty</p>
+                     <p>______________________________</p><p>08-09-26</p><p>Not the best way to start a new schedule, huh?</p><p>Take care of yourself today. Don't forget to rest when you get the chance.</p><p>No s2pd player sana muna ngayon no. Anyway, you look even prettier with those little hair antennas. Di ko alam ano tawag dyan, but they definitely look cute on you.</p><p>Get well soon, Meier. I hope the rest of your day gets a little easier.🌷</p><p>I'll see you around later.🩵</p>
+                     <p>______________________________</p><p>08-11-26</p><p>10:53 am,(Baccarat) Player=0 Hikab=3. Mahina sa morning shift ang favorite dealer namin haha<br>Koala mode muna pag uwi no? tulog ng marami.. <br> Na ban nanaman ako sa dt kanina. Daming happenings ngayon.</p>Miss you a lot today.. ayaw mo kasi mag OT Hahaha de joke lang</p><p>Pretty in white, even prettier in red. ❤️<br>Kung magiging dinasaur ka, you'd be a "Gorgeousaurus" 🦖. you know 🤷‍♀️ for being Gorgeous<br> One dot kung natawa ka, two dot kung corny.<p>Anyway,<br>Get home safe Sleepyhead<br>See you tommorow<br>(｡•̀ᴗ-)♡</p>
+                     <p>______________________________</p><p>08-14-26</p><p>It's your last day before your long off. Enjoy your break</p><p>Genuine question, May times ba na nakukulitan kana sakin? I mean nasa table moko palagi for almost everyday of your shift. So I was just wondering.<br>Lalo ngayon long off ka so I'm making the most of today to see you 'cause I know I'm gonna miss you. Wag kana magtaka kung mas madalas mo pako makita kesa sa mga regular player mo na naglalaro talaga Hahaha</p><p>Anyway, I saw a post that said.."Dating nowadays is exhausting. You have to act like you don't care, wait hours to reply, pretend you're not too interested just so they don't think you're too available."</p><p>Well, not me...If I like you, I'll make sure you know it and you'll definitely feel it.<br>I love confessing and getting rejected like a real man HAHAHA Enough with that gangsta sht, I'm not even gonna try to act cool. I'll just be clingy and make it obvious😆</p><p>Get home safe pretty<br>wag ka ma stress dyan sa buhok mo, bagay naman lahat ng hairstyle sayo<br>See you on your next shift Meier, Byee <br>Enjoy your break 💖🌹</p>
+                     <p>______________________________</p><p>08-20-26</p><p>Hello Meier, Kamusta ka naman? I hope you're doing just fine. Kinda miss you now</p><p>Don't worry, this isn't one of those dramatic “we need to talk” messages 😂<br> Sabi sayo mas okay pag happy lang palagi e. No hate just love..</p><p>Anyway, I just wanted to apologize if I ever crossed any boundaries or made you uncomfortable in any way.<br>That was never my intention.</p><p> I'm not mad at you, and I don't hate you or hold anything against you. I respect your situation. </p><p>This will be my last message here. I just wanted to leave things on good terms and let you know that I have no hard feelings toward you.</p><p> Thank you for the time we spent talking. I really enjoyed every conversation we had. </p><p>Ofc, You can keep this website.<br>Para sayo naman kasi talaga to, may pangalan mo nga sa intro e diba?😹 <br>Puro pangalan mo talaga yan kahit san ka tumingin dyan haha.</p><p>Besides, I feel like it would just be immature of me if I delete it.<br> It's all yours pretty.<br>You earned it.</p><p> Take care of yourself<br>I sincerely wish you nothing but happiness.</p><p>You're as pretty as you've always been. Don't you ever forget that.🌷❤️🩵</p><p>Bye!</p>
+
+                        <p class="letter-signature">
+                            Jc4<br>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            id="backToEnvelope"
+            class="back-button"
+            type="button"
+        >
+            ← Go back
+        </button>
+
+        <!-- Final message -->
+
+        <div
+            id="letterEnding"
+            class="letter-ending"
+        >
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     PHASE 3 — MAGICAL ENVELOPE
+====================================== -->
+
+<section
+    id="envelopeScreen"
+    class="screen"
+    aria-labelledby="envelopeTitle"
+    aria-hidden="true"
+>
+
+    <div class="envelope-content">
+
+        <p class="eyebrow">
+            One more thing...
+        </p>
+
+        <!-- Magical envelope -->
+
+        <button
+            id="magicEnvelope"
+            class="magic-envelope"
+            type="button"
+            aria-label="Open the magical envelope"
+        >
+            <span class="envelope-glow"></span>
+
+            <span class="envelope">
+
+                <span class="envelope-back"></span>
+
+                <span class="envelope-letter"> <span>♥</span> </span>
+
+                <span class="envelope-front"></span>
+                
+                <span class="envelope-flap"></span>
+
+            </span>
+
+            <span class="envelope-sparkle sparkle-one">
+                ✦
+            </span>
+
+            <span class="envelope-sparkle sparkle-two">
+                ✧
+            </span>
+
+            <span class="envelope-sparkle sparkle-three">
+                ✦
+            </span>
+
+        </button>
+
+        <p class="envelope-hint">
+            Tap the envelope
+        </p>
+
+        <button
+            id="backToBook"
+            class="back-button"
+            type="button"
+        >
+            ← Go back to the story
+        </button>
+
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>

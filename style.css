@@ -1,0 +1,4592 @@
+/* =====================================================
+   GLOBAL RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    background: #090714;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100dvh;
+
+    overflow-x: hidden;
+
+    background: #090714;
+    color: #fff;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+
+    overscroll-behavior: none;
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    z-index: 0;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(92, 55, 130, 0.25),
+            transparent 45%
+        ),
+        linear-gradient(
+            180deg,
+            #090714 0%,
+            #100a1e 50%,
+            #090714 100%
+        );
+}
+
+/* =====================================================
+   STARS
+===================================================== */
+
+.stars {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0.8;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,0.9) 1px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            circle,
+            rgba(255,220,250,0.7) 1px,
+            transparent 1.5px
+        );
+
+    background-size:
+        90px 90px,
+        140px 140px;
+
+    background-position:
+        10px 20px,
+        40px 70px;
+
+    animation:
+        starsDrift 30s linear infinite;
+}
+
+
+@keyframes starsDrift {
+
+    0% {
+        transform:
+            translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform:
+            translate3d(-15px, 10px, 0);
+    }
+
+    100% {
+        transform:
+            translate3d(0, 0, 0);
+    }
+
+}
+
+
+/* =====================================================
+   NEBULA
+===================================================== */
+
+.nebula {
+    position: absolute;
+
+    width: 70vw;
+    height: 70vw;
+
+    max-width: 500px;
+    max-height: 500px;
+
+    border-radius: 50%;
+
+    filter: blur(80px);
+
+    pointer-events: none;
+}
+
+.nebula-one {
+    top: 5%;
+    left: -20%;
+
+    background:
+        rgba(121, 58, 180, 0.14);
+}
+
+.nebula-two {
+    right: -25%;
+    bottom: 5%;
+
+    background:
+        rgba(220, 65, 145, 0.10);
+}
+
+
+/* =====================================================
+   PARTICLE CANVAS
+===================================================== */
+
+#particleCanvas {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   APPLICATION
+===================================================== */
+
+#app {
+    position: relative;
+
+    z-index: 5;
+
+    width: 100%;
+    min-height: 100dvh;
+}
+
+
+/* =====================================================
+   SCREENS
+===================================================== */
+
+.screen {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        max(24px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(24px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform:
+        scale(1.02);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        visibility 0.7s ease;
+}
+
+
+.screen.active {
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform:
+        scale(1);
+}
+
+
+/* =====================================================
+   INTRO CONTENT
+===================================================== */
+
+.intro-content {
+    width: 100%;
+    max-width: 430px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.eyebrow {
+    margin-bottom: 14px;
+
+    color:
+        rgba(255, 220, 245, 0.65);
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing:
+        0.22em;
+
+    text-transform:
+        uppercase;
+}
+
+
+h1,
+h2 {
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    letter-spacing:
+        -0.025em;
+
+    text-shadow:
+        0 0 30px
+        rgba(255, 180, 230, 0.15);
+}
+
+
+h1 {
+    max-width: 360px;
+
+    font-size:
+        clamp(32px, 9vw, 48px);
+}
+
+
+.intro-message {
+    margin-top: 18px;
+
+    color:
+        rgba(255, 255, 255, 0.58);
+
+    font-size:
+        clamp(15px, 4vw, 18px);
+
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   MAGIC HEART
+===================================================== */
+
+.magic-heart {
+    position: relative;
+
+    width: 150px;
+    height: 150px;
+
+    margin-top: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+    touch-action:
+        manipulation;
+
+    appearance: none;
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+.magic-heart:active {
+    transform:
+        scale(0.92);
+}
+
+
+.magic-heart:focus-visible {
+    outline:
+        2px solid
+        rgba(255, 200, 235, 0.9);
+
+    outline-offset:
+        8px;
+
+    border-radius:
+        50%;
+}
+
+/* =====================================================
+   HEART
+===================================================== */
+
+.heart {
+    position: relative;
+
+    z-index: 2;
+
+    display: block;
+
+    color:
+        #ff5ca8;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        100px;
+
+    line-height:
+        1;
+
+    transform:
+        rotate(-45deg);
+
+    text-shadow:
+
+        0 0 10px
+        rgba(255, 92, 168, 0.9),
+
+        0 0 30px
+        rgba(255, 92, 168, 0.7),
+
+        0 0 60px
+        rgba(255, 92, 168, 0.45);
+
+    animation:
+        heartBeat 1.8s ease-in-out infinite;
+}
+
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform:
+            rotate(-45deg)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            rotate(-45deg)
+            scale(1.1);
+    }
+
+}
+
+
+/* =====================================================
+   HEART RINGS
+===================================================== */
+
+.heart-ring {
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    border:
+        1px solid
+        rgba(255, 170, 220, 0.35);
+
+    border-radius:
+        50%;
+
+    animation:
+        ringPulse 2.5s ease-out infinite;
+}
+
+
+.ring-one {
+    animation-delay:
+        0s;
+}
+
+
+.ring-two {
+    animation-delay:
+        1.2s;
+}
+
+
+@keyframes ringPulse {
+
+    0% {
+        transform:
+            scale(0.6);
+
+        opacity:
+            0;
+    }
+
+    25% {
+        opacity:
+            0.7;
+    }
+
+    100% {
+        transform:
+            scale(1.7);
+
+        opacity:
+            0;
+    }
+
+}
+
+
+/* =====================================================
+   TAP HINT
+===================================================== */
+
+.tap-hint {
+    margin-top: 20px;
+
+    color:
+        rgba(255,255,255,0.55);
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        12px;
+
+    letter-spacing:
+        0.14em;
+
+    text-transform:
+        uppercase;
+
+    animation:
+        hintFloat 2s ease-in-out infinite;
+}
+
+
+@keyframes hintFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+
+        opacity:
+            0.5;
+    }
+
+    50% {
+        transform:
+            translateY(-4px);
+
+        opacity:
+            0.9;
+    }
+
+}
+
+
+/* =====================================================
+   HEART ACTIVATION
+===================================================== */
+
+.magic-heart.activating {
+    animation:
+        heartLaunch 1.2s ease forwards;
+}
+
+
+@keyframes heartLaunch {
+
+    0% {
+        transform:
+            scale(1);
+    }
+
+    35% {
+        transform:
+            scale(1.3);
+    }
+
+    100% {
+        transform:
+            scale(4);
+    }
+
+}
+
+/* =====================================================
+   HEART GLOW
+===================================================== */
+
+.heart-glow {
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 70, 160, 0.4);
+
+    filter:
+        blur(30px);
+
+    animation:
+        heartGlow 2.2s ease-in-out infinite;
+}
+
+
+@keyframes heartGlow {
+
+    0%,
+    100% {
+        transform:
+            scale(0.9);
+
+        opacity:
+            0.55;
+    }
+
+    50% {
+        transform:
+            scale(1.3);
+
+        opacity:
+            0.9;
+    }
+
+}
+
+
+/* =====================================================
+   PASSWORD SCREEN
+===================================================== */
+
+.password-content {
+    width: 100%;
+    max-width: 360px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.password-icon {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 24px;
+
+    border:
+        1px solid
+        rgba(255, 180, 225, 0.25);
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    box-shadow:
+        0 0 40px
+        rgba(220, 70, 160, 0.15);
+
+    font-size:
+        30px;
+}
+
+
+.password-content h2 {
+    font-size:
+        clamp(30px, 8vw, 42px);
+}
+
+
+.password-message {
+    margin-top: 18px;
+
+    color:
+        rgba(255,255,255,0.58);
+
+    font-size:
+        15px;
+
+    line-height:
+        1.7;
+}
+
+
+/* =====================================================
+   PASSWORD FORM
+===================================================== */
+
+.password-form {
+    width: 100%;
+
+    margin-top: 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.password-form input {
+    width: 100%;
+
+    min-height: 54px;
+
+    padding:
+        0 18px;
+
+    border:
+        1px solid
+        rgba(255, 180, 225, 0.22);
+
+    border-radius:
+        14px;
+
+    outline:
+        none;
+
+    background:
+        rgba(255,255,255,0.05);
+
+    color:
+        white;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        16px;
+
+    text-align:
+        center;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.password-form input::placeholder {
+    color:
+        rgba(255,255,255,0.38);
+}
+
+
+.password-form input:focus {
+    border-color:
+        rgba(255, 130, 200, 0.65);
+
+    background:
+        rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 0 25px
+        rgba(255, 80, 170, 0.12);
+}
+
+
+/* =====================================================
+   UNLOCK BUTTON
+===================================================== */
+
+#unlockButton {
+    width: 100%;
+
+    min-height: 54px;
+
+    border:
+        none;
+
+    border-radius:
+        14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff5ca8,
+            #c84dcb
+        );
+
+    color:
+        white;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        15px;
+
+    font-weight:
+        600;
+
+    cursor:
+        pointer;
+
+    box-shadow:
+        0 10px 35px
+        rgba(220, 60, 160, 0.22);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+#unlockButton:active {
+    transform:
+        scale(0.97);
+}
+
+
+#unlockButton:focus-visible {
+    outline:
+        2px solid
+        white;
+
+    outline-offset:
+        3px;
+}
+
+
+/* =====================================================
+   PASSWORD FEEDBACK
+===================================================== */
+
+.password-feedback {
+    min-height:
+        22px;
+
+    margin-top:
+        15px;
+
+    color:
+        rgba(255, 190, 225, 0.9);
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        13px;
+}
+
+
+.password-feedback.error,
+.password-feedback input.shake {
+    color:
+        #ff8fc8;
+
+    animation:
+        shake 0.4s ease;
+}
+
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform:
+            translateX(0);
+    }
+
+    25% {
+        transform:
+            translateX(-7px);
+    }
+
+    75% {
+        transform:
+            translateX(7px);
+    }
+
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.back-button {
+    margin-top:
+        18px;
+
+    padding:
+        10px 15px;
+
+    border:
+        none;
+
+    background:
+        transparent;
+
+    color:
+        rgba(255,255,255,0.45);
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        13px;
+
+    cursor:
+        pointer;
+}
+
+
+.back-button:active {
+    color:
+        white;
+}
+
+
+/* =====================================================
+   PARTICLE BURST
+===================================================== */
+
+.particle-burst {
+    position: fixed;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius:
+        50%;
+
+    pointer-events:
+        none;
+
+    z-index:
+        20;
+
+    background:
+        #ff8ac6;
+
+    box-shadow:
+        0 0 12px
+        #ff8ac6;
+
+    animation:
+        burstParticle 0.9s ease-out forwards;
+}
+
+
+@keyframes burstParticle {
+
+    from {
+        transform:
+            translate(0, 0)
+            scale(1);
+
+        opacity:
+            1;
+    }
+
+    to {
+        transform:
+            translate(
+                var(--x),
+                var(--y)
+            )
+            scale(0);
+
+        opacity:
+            0;
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (
+    prefers-reduced-motion: reduce
+) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+
+        scroll-behavior:
+            auto !important;
+    }
+
+}
+
+
+/* =====================================================
+   LARGER PHONES
+===================================================== */
+
+@media (min-width: 390px) {
+
+    .magic-heart {
+        width: 165px;
+        height: 165px;
+    }
+
+    .heart {
+        font-size:
+            110px;
+    }
+
+}
+
+
+/* =====================================================
+   LANDSCAPE PHONES
+===================================================== */
+
+@media (
+    max-height: 600px
+) and (
+    orientation: landscape
+) {
+
+    .screen {
+        align-items:
+            flex-start;
+
+        overflow-y:
+            auto;
+
+        padding-top:
+            30px;
+
+        padding-bottom:
+            30px;
+    }
+
+    .magic-heart {
+        margin-top:
+            20px;
+
+        transform:
+            scale(0.75);
+    }
+
+    .intro-message {
+        margin-top:
+            8px;
+    }
+
+}
+
+/* =====================================================
+   BOOK SCREEN
+===================================================== */
+
+.book-content {
+
+    width: 100%;
+
+    max-width: 460px;
+
+    min-height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding-top: 10px;
+
+}
+
+/* =====================================================
+   BOOK HEADING
+===================================================== */
+
+.book-heading {
+
+    width: 100%;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+.book-heading .eyebrow {
+
+    margin-bottom: 8px;
+
+}
+
+
+.book-heading h2 {
+
+    font-size:
+        clamp(28px, 8vw, 40px);
+
+}
+
+
+/* =====================================================
+   STORYBOOK CONTAINER
+===================================================== */
+
+.storybook {
+
+    position: relative;
+
+    width: min(
+        88vw,
+        390px
+    );
+
+    height: min(
+        120vw,
+        510px
+    );
+
+    max-height:
+        calc(
+            100dvh - 220px
+        );
+
+    perspective:
+        1200px;
+
+}
+
+
+/* =====================================================
+   BOOK COVER
+===================================================== */
+
+.book-cover {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 35px;
+
+    border-radius:
+        10px 18px 18px 10px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #602773,
+            #921970 60%,
+            #352052
+        );
+
+    border:
+        1px solid
+        rgba(
+            255,
+            190,
+            230,
+            0.25
+        );
+
+    box-shadow:
+
+        0 25px 70px
+        rgba(
+            0,
+            0,
+            0,
+            0.55
+        ),
+
+        inset 0 0 40px
+        rgba(
+            255,
+            120,
+            200,
+            0.05
+        );
+
+    cursor:
+        pointer;
+
+    transform-origin:
+        left center;
+
+    transition:
+
+        transform
+        1.2s
+        cubic-bezier(
+            0.22,
+            0.61,
+            0.36,
+            1
+        ),
+
+        opacity
+        0.8s
+        ease;
+
+}
+
+
+/* Decorative border */
+
+.book-cover::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border:
+
+        1px solid
+        rgba(
+            255,
+            190,
+            230,
+            0.2
+        );
+
+    border-radius:
+        7px 14px 14px 7px;
+
+    pointer-events:
+        none;
+
+}
+
+
+.book-cover.open {
+
+    transform:
+        rotateY(
+            -115deg
+        );
+
+    opacity:
+        0;
+
+    pointer-events:
+        none;
+
+}
+
+
+/* =====================================================
+   COVER CONTENT
+===================================================== */
+
+.cover-decoration {
+
+    margin-bottom:
+        18px;
+
+    color:
+        #ffc2e6;
+
+    font-size:
+        28px;
+
+    text-shadow:
+
+        0 0 20px
+        rgba(
+            255,
+            150,
+            220,
+            0.8
+        );
+
+}
+
+
+.cover-small {
+
+    color:
+        rgba(
+            255,
+            230,
+            245,
+            0.6
+        );
+
+    font-size:
+        12px;
+
+    font-style:
+        italic;
+
+    letter-spacing:
+        0.08em;
+
+}
+
+
+.book-cover h3 {
+
+    margin-top:
+        12px;
+
+    color:
+        #fff;
+
+    font-size:
+        clamp(
+            32px,
+            9vw,
+            48px
+        );
+
+    font-weight:
+        400;
+
+    line-height:
+        1.05;
+
+    text-align:
+        center;
+
+    text-shadow:
+
+        0 0 25px
+        rgba(
+            255,
+            170,
+            225,
+            0.25
+        );
+
+}
+
+
+.cover-heart {
+
+    margin-top:
+        25px;
+
+    color:
+        #ff72b6;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        45px;
+
+    transform:
+        rotate(-45deg);
+
+    text-shadow:
+
+        0 0 20px
+        rgba(
+            255,
+            80,
+            170,
+            0.8
+        );
+
+    animation:
+
+        coverHeartPulse
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes coverHeartPulse {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-45deg)
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            rotate(-45deg)
+            scale(1.12);
+
+    }
+
+}
+
+
+.cover-hint {
+
+    position:
+        absolute;
+
+    bottom:
+        25px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.45
+        );
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        11px;
+
+    letter-spacing:
+        0.15em;
+
+    text-transform:
+        uppercase;
+
+    animation:
+        hintFloat
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+
+/* =====================================================
+   STORY PAGE
+===================================================== */
+
+.story-page {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    z-index:
+        2;
+
+    padding:
+        7px;
+
+    border-radius:
+        10px 18px 18px 10px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            hsla(307, 80%, 32%, 0.387),
+            #d803c3
+        );
+
+    box-shadow:
+
+        0 25px 70px
+        rgba(242, 255, 0, 0.854);
+
+}
+
+
+.page-inner {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    justify-content:
+        space-between;
+
+    padding:
+        25px 22px;
+
+    border:
+        1px solid
+        rgba(
+            110,
+            50,
+            90,
+            0.18
+        );
+
+    border-radius:
+        6px 14px 14px 6px;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(234, 77, 245, 0.371),
+            transparent 60%
+        ),
+
+        #f8e8f0;
+
+}
+
+
+/* =====================================================
+   PAGE TOP
+===================================================== */
+
+.page-top {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+}
+
+
+.chapter-label {
+
+    color:
+        #a35c88;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        10px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        0.16em;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.page-counter {
+
+    color:
+        rgba(
+            90,
+            50,
+            80,
+            0.45
+        );
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        10px;
+
+}
+
+
+/* =====================================================
+   STORY BODY
+===================================================== */
+
+.story-body {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    flex:
+        1;
+
+    padding:
+        15px 5px;
+
+    text-align:
+        center;
+
+}
+
+
+.story-icon {
+
+    width:
+        58px;
+
+    height:
+        58px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    margin-bottom:
+        22px;
+
+    border:
+        1px solid
+        rgba(
+            160,
+            80,
+            130,
+            0.2
+        );
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.4
+        );
+
+    font-size:
+        25px;
+
+}
+
+
+.story-title {
+
+    max-width:
+        290px;
+
+    color:
+        #4a263f;
+
+    font-size:
+        clamp(
+            26px,
+            7vw,
+            36px
+        );
+
+    font-weight:
+        400;
+
+    line-height:
+        1.2;
+
+}
+
+
+.story-divider {
+
+    margin:
+        18px 0;
+
+    color:
+        #c17aa5;
+
+    font-size:
+        15px;
+
+}
+
+
+.story-text {
+
+    max-width:
+        300px;
+
+    color:
+        rgba(
+            60,
+            35,
+            55,
+            0.72
+        );
+
+    font-size:
+        clamp(
+            15px,
+            4vw,
+            18px
+        );
+
+    line-height:
+        1.8;
+
+}
+
+
+/* =====================================================
+   PAGE BOTTOM
+===================================================== */
+
+.page-bottom {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+}
+
+
+.page-button {
+
+    width:
+        46px;
+
+    height:
+        46px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid
+        rgba(
+            120,
+            60,
+            100,
+            0.2
+        );
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.35
+        );
+
+    color:
+        #754766;
+
+    font-size:
+        20px;
+
+    cursor:
+        pointer;
+
+    touch-action:
+        manipulation;
+
+    transition:
+
+        transform
+        0.2s
+        ease,
+
+        background
+        0.2s
+        ease;
+
+}
+
+
+.page-button:active {
+
+    transform:
+        scale(
+            0.9
+        );
+
+}
+
+
+.page-button:disabled {
+
+    opacity:
+        0.25;
+
+    cursor:
+        default;
+
+}
+
+
+/* =====================================================
+   PAGE DOTS
+===================================================== */
+
+.page-dots {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        5px;
+
+}
+
+
+.page-dot {
+
+    width:
+        5px;
+
+    height:
+        5px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            120,
+            60,
+            100,
+            0.25
+        );
+
+    transition:
+        all
+        0.3s
+        ease;
+
+}
+
+
+.page-dot.active {
+
+    width:
+        16px;
+
+    border-radius:
+        5px;
+
+    background:
+        #b96898;
+
+}
+
+
+/* =====================================================
+   BOOK INSTRUCTION
+===================================================== */
+
+.book-instruction {
+
+    margin-top:
+        18px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.5
+        );
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        11px;
+
+    letter-spacing:
+        0.12em;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+/* =====================================================
+   STORY PAGE TRANSITIONS
+===================================================== */
+
+.story-page.page-changing
+.story-body {
+
+    animation:
+
+        pageContentOut
+        0.25s
+        ease
+        forwards;
+
+}
+
+
+@keyframes pageContentOut {
+
+    from {
+
+        opacity:
+            1;
+
+        transform:
+            translateX(0);
+
+    }
+
+    to {
+
+        opacity:
+            0;
+
+        transform:
+            translateX(
+                -15px
+            );
+
+    }
+
+}
+
+
+.story-body.page-enter {
+
+    animation:
+
+        pageContentIn
+        0.35s
+        ease
+        forwards;
+
+}
+
+
+@keyframes pageContentIn {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateX(
+                15px
+            );
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateX(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (
+    max-height: 700px
+) {
+
+    .book-heading {
+
+        margin-bottom:
+            12px;
+
+    }
+
+
+    .storybook {
+
+        height:
+            min(
+                105vw,
+                400px
+            );
+
+        max-height:
+            calc(
+                100dvh - 180px
+            );
+
+    }
+
+
+    .book-heading h2 {
+
+        font-size:
+            27px;
+
+    }
+
+
+    .story-title {
+
+        font-size:
+            25px;
+
+    }
+
+
+    .story-text {
+
+        font-size:
+            14px;
+
+        line-height:
+            1.65;
+
+    }
+
+
+    .story-icon {
+
+        width:
+            48px;
+
+        height:
+            48px;
+
+        margin-bottom:
+            14px;
+
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL PHONES
+===================================================== */
+
+@media (
+    max-height: 580px
+) {
+
+    .book-content {
+
+        justify-content:
+            flex-start;
+
+        padding-top:
+            20px;
+
+        padding-bottom:
+            20px;
+
+        overflow-y:
+            auto;
+
+    }
+
+
+    .storybook {
+
+        height:
+            360px;
+
+    }
+
+}
+
+/* =====================================================
+   ENVELOPE SCREEN
+===================================================== */
+
+.envelope-content {
+
+    width:
+        100%;
+
+    max-width:
+        430px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    text-align:
+        center;
+
+}
+
+
+/* =====================================================
+   ENVELOPE HEADING
+===================================================== */
+
+.envelope-content h2 {
+
+    font-size:
+        clamp(
+            30px,
+            8vw,
+            42px
+        );
+
+    line-height:
+        1.15;
+
+}
+
+
+.envelope-message {
+
+    margin-top:
+        18px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.58
+        );
+
+    font-size:
+        15px;
+
+    line-height:
+        1.7;
+
+}
+
+
+/* =====================================================
+   MAGIC ENVELOPE BUTTON
+===================================================== */
+
+.magic-envelope {
+
+    position:
+        relative;
+
+    width:
+        230px;
+
+    height:
+        190px;
+
+    margin-top:
+        40px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        none;
+
+    background:
+        transparent;
+
+    cursor:
+        pointer;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+    touch-action:
+        manipulation;
+
+}
+
+
+/* =====================================================
+   ENVELOPE GLOW
+===================================================== */
+
+.envelope-glow {
+
+    position:
+        absolute;
+
+    width:
+        180px;
+
+    height:
+        130px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            255,
+            80,
+            170,
+            0.3
+        );
+
+    filter:
+        blur(45px);
+
+    animation:
+        envelopeGlow
+        2.5s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes envelopeGlow {
+
+    0%,
+    100% {
+
+        transform:
+            scale(
+                0.85
+            );
+
+        opacity:
+            0.5;
+
+    }
+
+    50% {
+
+        transform:
+            scale(
+                1.15
+            );
+
+        opacity:
+            0.9;
+
+    }
+
+}
+
+/* =====================================================
+   ENVELOPE
+===================================================== */
+
+.envelope {
+
+    position:
+        relative;
+
+    z-index:
+        3;
+
+    width:
+        200px;
+
+    height:
+        130px;
+
+    display:
+        block;
+
+    filter:
+        drop-shadow(
+            0 20px 25px
+            rgba(
+                0,
+                0,
+                0,
+                0.35
+            )
+        );
+
+    transition:
+        transform
+        0.3s
+        ease;
+
+}
+
+
+.magic-envelope:active
+.envelope {
+
+    transform:
+        scale(
+            0.94
+        );
+
+}
+
+/* =====================================================
+   ENVELOPE BACK
+===================================================== */
+
+.envelope-back {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    border-radius:
+        6px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #e98ab8,
+            #c85c94
+        );
+
+    border:
+        1px solid
+        rgba(
+            255,
+            220,
+            240,
+            0.35
+        );
+
+}
+
+/* =====================================================
+   ENVELOPE LETTER
+===================================================== */
+
+.envelope-letter {
+
+    position:
+        absolute;
+
+    z-index:
+        2;
+
+    left:
+        50%;
+
+    bottom:
+        5px;
+
+    transform:
+        translateX(-50%);
+
+    width:
+        150px;
+
+    height:
+        105px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        4px;
+
+    background:
+        #fff4f8;
+
+    color:
+        #d55a98;
+
+    font-size:
+        30px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(
+            0,
+            0,
+            0,
+            0.15
+        );
+
+}
+
+/* =====================================================
+   ENVELOPE FRONT
+===================================================== */
+
+.envelope-front {
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    bottom:
+        0;
+
+    z-index:
+        4;
+
+    width:
+        0;
+
+    height:
+        0;
+
+    border-left:
+        100px
+        solid
+        transparent;
+
+    border-right:
+        100px
+        solid
+        transparent;
+
+    border-bottom:
+        75px
+        solid
+        #d76a9e;
+
+}
+
+/* =====================================================
+   ENVELOPE FLAP
+===================================================== */
+
+.envelope-flap {
+
+    position:
+        absolute;
+
+    top:
+        0;
+
+    left:
+        0;
+
+    z-index:
+        5;
+
+    width:
+        0;
+
+    height:
+        0;
+
+    border-left:
+        100px
+        solid
+        transparent;
+
+    border-right:
+        100px
+        solid
+        transparent;
+
+    border-top:
+        75px
+        solid
+        #f0a1c5;
+
+    transform-origin:
+        top center;
+
+    transition:
+        transform
+        0.8s
+        cubic-bezier(
+            0.22,
+            0.61,
+            0.36,
+            1
+        );
+
+}
+
+/* =====================================================
+   ENVELOPE OPEN STATE
+===================================================== */
+
+.magic-envelope.open
+.envelope-flap {
+
+    transform:
+        rotateX(
+            180deg
+        );
+
+}
+
+.magic-envelope.open
+.envelope {
+
+    transform:
+        translateY(
+            -10px
+        );
+
+}
+
+/* =====================================================
+   ENVELOPE SPARKLES
+===================================================== */
+
+.envelope-sparkle {
+
+    position:
+        absolute;
+
+    z-index:
+        5;
+
+    color:
+        #ffd1ec;
+
+    font-size:
+        18px;
+
+    text-shadow:
+
+        0 0 12px
+        rgba(
+            255,
+            150,
+            220,
+            0.9
+        );
+
+    animation:
+        sparkleFloat
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+
+.sparkle-one {
+
+    top:
+        5px;
+
+    left:
+        20px;
+
+}
+
+
+.sparkle-two {
+
+    top:
+        50px;
+
+    right:
+        5px;
+
+    animation-delay:
+        0.6s;
+
+}
+
+
+.sparkle-three {
+
+    bottom:
+        0;
+
+    left:
+        10px;
+
+    animation-delay:
+        1.2s;
+
+}
+
+
+@keyframes sparkleFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(
+                0
+            )
+            scale(
+                0.8
+            );
+
+        opacity:
+            0.35;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(
+                -10px
+            )
+            scale(
+                1.1
+            );
+
+        opacity:
+            1;
+
+    }
+
+}
+
+/* =====================================================
+   ENVELOPE HINT
+===================================================== */
+
+.envelope-hint {
+
+    margin-top:
+        18px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.5
+        );
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        11px;
+
+    letter-spacing:
+        0.14em;
+
+    text-transform:
+        uppercase;
+
+    animation:
+        hintFloat
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+/* =====================================================
+   BOOK EXIT TRANSITION
+===================================================== */
+
+.book-content.book-exiting {
+
+    animation:
+        bookExit
+        1s
+        ease
+        forwards;
+
+}
+
+
+@keyframes bookExit {
+
+    0% {
+
+        opacity:
+            1;
+
+        transform:
+            scale(
+                1
+            )
+            rotate(
+                0deg
+            );
+
+    }
+
+    100% {
+
+        opacity:
+            0;
+
+        transform:
+            scale(
+                0.7
+            )
+            rotate(
+                -5deg
+            );
+
+    }
+
+}
+
+/* =====================================================
+   ENVELOPE ENTRANCE
+===================================================== */
+
+.envelope-content.envelope-entering {
+
+    animation:
+        envelopeEntrance
+        1.2s
+        cubic-bezier(
+            0.22,
+            0.61,
+            0.36,
+            1
+        )
+        forwards;
+
+}
+
+@keyframes envelopeEntrance {
+
+    0% {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(
+                50px
+            )
+            scale(
+                0.85
+            );
+
+    }
+
+    100% {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(
+                0
+            )
+            scale(
+                1
+            );
+
+    }
+
+}
+
+/* =====================================================
+   ENVELOPE OPENING
+===================================================== */
+
+.magic-envelope.opening {
+
+    animation:
+        envelopeOpen
+        1s
+        ease
+        forwards;
+
+}
+
+@keyframes envelopeOpen {
+
+    0% {
+
+        transform:
+            scale(
+                1
+            );
+
+    }
+
+    40% {
+
+        transform:
+            scale(
+                1.08
+            );
+
+    }
+
+    100% {
+
+        transform:
+            scale(
+                1.15
+            );
+
+    }
+
+}
+
+/* =====================================================
+   MOBILE ENVELOPE
+===================================================== */
+
+@media (
+    max-width: 380px
+) {
+
+    .magic-envelope {
+
+        transform:
+            scale(
+                0.88
+            );
+
+        margin-top:
+            25px;
+
+        margin-bottom:
+            -10px;
+
+    }
+
+
+    .envelope-message {
+
+        font-size:
+            14px;
+
+    }
+
+}
+
+/* =====================================
+   PHASE 4 — LOVE LETTER
+===================================== */
+
+#letterScreen{
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    overflow-y:auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #552d85 0%,
+            #ac3091b6 100%
+        );
+
+}
+
+.letter-content{
+
+    width:100%;
+
+    max-width:480px;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:28px;
+
+    padding:50px 20px 70px;
+
+}
+
+.letter-stars{
+
+    display:flex;
+
+    gap:12px;
+
+    font-size:26px;
+
+    color:#eaee08d3;
+
+    animation:twinkle 2s infinite ease-in-out;
+
+}
+
+.love-letter{
+
+    width:100%;
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+
+}
+
+.love-letter.visible{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.letter-paper{
+
+    background:rgba(255, 254, 254, 0.855);
+
+    width:100%;
+
+    border-radius:24px;
+
+    border:8px solid #f107ca5a;
+
+    box-shadow:
+
+        0 18px 50px rgba(227, 224, 12, 0.797);
+
+    overflow:hidden;
+
+}
+
+.letter-paper-inner{
+
+    padding:25px 19px;
+
+}
+
+.letter-date{
+
+    text-align:center;
+
+    color:#b67aa2;
+
+    font-size:.9rem;
+
+    margin-bottom:18px;
+
+}
+
+#letterTitle{
+
+    text-align:center;
+
+    color:#64495d;
+
+    margin-bottom:8px;
+
+}
+
+.letter-divider{
+
+    text-align:center;
+
+    font-size:24px;
+
+    color:#8d1f6c;
+
+    margin-bottom:22px;
+
+}
+
+.letter-message{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    line-height:1.8;
+
+    color:#ac3091b6;
+
+    font-size:1rem;
+
+}
+
+.letter-signature{
+
+    text-align:right;
+
+    margin-top:20px;
+
+    color:#552d85;
+
+    font-weight:bold;
+
+}
+
+.letter-ending{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:16px;
+
+    text-align:center;
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+    transition:.7s;
+
+}
+
+.letter-ending.visible{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.letter-continue-button{
+
+    background:#ff6ca8;
+
+    color:rgb(255, 4, 4);
+
+    border:none;
+
+    border-radius:999px;
+
+    padding:16px 28px;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.letter-continue-button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.2);
+
+    }
+
+}
+
+/* =====================================================
+   MOBILE LETTER
+===================================================== */
+
+@media (
+    max-width: 380px
+) {
+
+    .letter-content {
+
+        padding:
+            20px
+            15px
+            30px;
+
+    }
+
+
+    .letter-paper-inner {
+
+        padding:
+            28px
+            20px;
+
+    }
+
+
+    .letter-message {
+
+        font-size:
+            14px;
+
+        line-height:
+            1.75;
+
+    }
+
+
+    .letter-paper {
+
+        min-height:
+            450px;
+
+    }
+
+}
+
+/* =====================================================
+   MUSIC TOGGLE
+===================================================== */
+
+.music-toggle {
+
+    position:
+        fixed;
+
+    top:
+        18px;
+
+    right:
+        18px;
+
+    z-index:
+        9999;
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        0;
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.18
+        );
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            20,
+            10,
+            25,
+            0.45
+        );
+
+    backdrop-filter:
+        blur(
+            10px
+        );
+
+    -webkit-backdrop-filter:
+        blur(
+            10px
+        );
+
+    color:
+        #ffffff;
+
+    font-size:
+        17px;
+
+    cursor:
+        pointer;
+
+    opacity:
+        0;
+
+    pointer-events:
+        none;
+
+    transform:
+        scale(
+            0.8
+        );
+
+    transition:
+
+        opacity
+        0.4s
+        ease,
+
+        transform
+        0.3s
+        ease,
+
+        background
+        0.3s
+        ease;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+    touch-action:
+        manipulation;
+
+}
+
+/* =====================================================
+   MUSIC BUTTON — VISIBLE
+===================================================== */
+
+.music-toggle.visible {
+
+    opacity:
+        1;
+
+    pointer-events:
+        auto;
+
+    transform:
+        scale(
+            1
+        );
+
+}
+
+/* =====================================================
+   MUSIC BUTTON — TAP
+===================================================== */
+
+.music-toggle:active {
+
+    transform:
+        scale(
+            0.88
+        );
+
+}
+
+/* =====================================================
+   MUTED STATE
+===================================================== */
+
+.music-toggle.muted {
+
+    background:
+        rgba(
+            20,
+            10,
+            25,
+            0.65
+        );
+
+}
+
+/* =====================================================
+   MOBILE POSITION
+===================================================== */
+
+@media (
+    max-width: 480px
+) {
+
+    .music-toggle {
+
+        top:
+            14px;
+
+        right:
+            14px;
+
+        width:
+            40px;
+
+        height:
+            40px;
+
+        font-size:
+            16px;
+
+    }
+
+}
+
+/* =====================================================
+   FINAL BOOK OPTIONS
+===================================================== */
+
+.book-final-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.book-final-options.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.final-option-button {
+    width: 22px;
+    height: 22px;
+    min-width: 0;
+
+    padding: 0;
+
+    background: white !important;
+    border: none;
+    box-shadow: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    border-radius: 50%;
+}
+
+.final-option-button span {
+    font-size: 12px;
+    line-height: 1;
+}
+
+.final-option-button small {
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.final-option-button:hover {
+    transform: translateY(-3px);
+    background: white !important;
+}
+
+.final-option-button:active {
+    transform: scale(0.95);
+}
+
+.letter-option {
+    border-color:
+        rgba(255, 150, 200, 0.3);
+}
+
+.casino-option {
+    border-color:
+        rgba(255, 220, 170, 0.25);
+}
+
+
+/* =====================================================
+   CASINO SCREEN
+===================================================== */
+
+.casino-content {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.casino-table {
+    position: relative;
+
+    width: min(90vw, 600px);
+    height: min(62vw, 390px);
+
+    min-height: 260px;
+
+    overflow: hidden;
+
+    border-radius:
+        50%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #214d43 0%,
+            #12352f 55%,
+            #081c19 100%
+        );
+
+    border:
+        1px solid
+        rgba(255, 220, 180, 0.18);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0, 0, 0, 0.55),
+        inset 0 0 60px
+        rgba(0, 0, 0, 0.3);
+}
+
+.casino-table::before {
+    content: "";
+
+    position: absolute;
+    inset: 16px;
+
+    border:
+        1px solid
+        rgba(230, 190, 130, 0.18);
+
+    border-radius: 50%;
+}
+
+.casino-glow {
+    position: absolute;
+
+    width: 55%;
+    height: 35%;
+
+    left: 22%;
+    top: 30%;
+
+    background:
+        rgba(255, 190, 210, 0.09);
+
+    filter: blur(45px);
+
+    animation:
+        casinoGlow 5s ease-in-out infinite;
+}
+
+@keyframes casinoGlow {
+
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.08);
+    }
+
+}
+
+
+/* =====================================================
+   DECK
+===================================================== */
+
+.casino-deck {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 72px;
+    height: 102px;
+
+    transform:
+        translate(-50%, -50%);
+}
+
+.casino-card {
+    position: absolute;
+
+    width: 72px;
+    height: 102px;
+
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffafc,
+            #eadde4
+        );
+
+    border:
+        1px solid
+        rgba(0, 0, 0, 0.18);
+
+    box-shadow:
+        0 10px 20px
+        rgba(0, 0, 0, 0.35);
+}
+
+.deck-card {
+    left: 0;
+    top: 0;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #8b305c 0,
+            #8b305c 5px,
+            #b54b7b 5px,
+            #b54b7b 10px
+        );
+
+    border:
+        2px solid
+        rgba(255, 220, 235, 0.45);
+}
+
+.deck-card:nth-child(1) {
+    transform: rotate(-5deg);
+}
+
+.deck-card:nth-child(2) {
+    transform: rotate(1deg);
+}
+
+.deck-card:nth-child(3) {
+    transform: rotate(6deg);
+}
+
+
+/* =====================================================
+   DEALT CARDS
+===================================================== */
+
+.dealt-cards {
+    position: absolute;
+
+    inset: 0;
+}
+
+.playing-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #8d315e;
+
+    font-size: 34px;
+
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(0deg)
+        scale(0.7);
+
+    left: 50%;
+    top: 50%;
+}
+
+.card-one {
+    animation:
+        dealCardOne 11s ease-in-out infinite;
+}
+
+.card-two {
+    animation:
+        dealCardTwo 11s ease-in-out infinite;
+}
+
+.card-three {
+    animation:
+        dealCardThree 11s ease-in-out infinite;
+}
+
+.card-four {
+    animation:
+        dealCardFour 11s ease-in-out infinite;
+}
+
+@keyframes dealCardOne {
+
+    0%, 14% {
+        opacity: 0;
+    }
+
+    18% {
+        opacity: 1;
+        transform:
+            translate(-150px, -35px)
+            rotate(-8deg)
+            scale(1);
+    }
+
+    42%, 70% {
+        opacity: 1;
+        transform:
+            translate(-150px, -35px)
+            rotate(-8deg)
+            scale(1);
+    }
+
+    78%, 100% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            rotate(0)
+            scale(0.7);
+    }
+
+}
+
+@keyframes dealCardTwo {
+
+    0%, 20% {
+        opacity: 0;
+    }
+
+    24% {
+        opacity: 1;
+        transform:
+            translate(-50px, 20px)
+            rotate(-2deg)
+            scale(1);
+    }
+
+    42%, 70% {
+        opacity: 1;
+        transform:
+            translate(-50px, 20px)
+            rotate(-2deg)
+            scale(1);
+    }
+
+    78%, 100% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            rotate(0)
+            scale(0.7);
+    }
+
+}
+
+@keyframes dealCardThree {
+
+    0%, 26% {
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+        transform:
+            translate(50px, 20px)
+            rotate(2deg)
+            scale(1);
+    }
+
+    42%, 70% {
+        opacity: 1;
+        transform:
+            translate(50px, 20px)
+            rotate(2deg)
+            scale(1);
+    }
+
+    78%, 100% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            rotate(0)
+            scale(0.7);
+    }
+
+}
+
+@keyframes dealCardFour {
+
+    0%, 32% {
+        opacity: 0;
+    }
+
+    36% {
+        opacity: 1;
+        transform:
+            translate(150px, -35px)
+            rotate(8deg)
+            scale(1);
+    }
+
+    42%, 70% {
+        opacity: 1;
+        transform:
+            translate(150px, -35px)
+            rotate(8deg)
+            scale(1);
+    }
+
+    78%, 100% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            rotate(0)
+            scale(0.7);
+    }
+
+}
+
+
+/* =====================================================
+   CHIPS
+===================================================== */
+
+.casino-chips {
+    position: absolute;
+
+    left: 50%;
+    bottom: 10%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 5px;
+
+    align-items: flex-end;
+}
+
+.chip {
+    width: 30px;
+    height: 30px;
+    position: relative;
+
+    display: flex;
+align-items: center;
+justify-content: center;
+
+    border-radius: 50%;
+    box-shadow:
+        0 5px 12px
+        rgba(0, 0, 0, 0.35);
+
+    opacity: 0;
+}
+
+.chip-one {
+    animation:
+        chipAppear 15s ease-in-out infinite;
+        background: #8b305c;
+        font-size: 10px;
+        border: 4px dashed;
+}
+
+.chip-two {
+    animation:
+        chipAppear 15s 0.15s ease-in-out infinite;
+        background: #2f5d8c;
+        font-size: 10px;
+        border: 4px dashed;
+}
+
+.chip-three {
+    animation:
+        chipAppear 15s 0.3s ease-in-out infinite;
+        background: #b88a2e;
+        font-size: 10px;
+        border: 4px dashed;
+}
+
+.chip-four {
+    animation:
+        chipAppear 15s 0.3s ease-in-out infinite;
+        background: #214d43;
+        font-size: 10px;
+        border: 4px dashed;
+}
+
+.chip-five {
+    animation:
+        chipAppear 15s 0.3s ease-in-out infinite;
+        background: #ac0707;
+        font-size: 10px;
+        border: 4px dashed;
+}
+
+@keyframes chipAppear {
+
+    0%, 40% {
+        opacity: 0;
+        transform:
+            translateY(25px)
+            rotate(0);
+    }
+
+    48%, 70% {
+        opacity: 1;
+        transform:
+            translateY(0)
+            rotate(360deg);
+    }
+
+    80%, 100% {
+        opacity: 0;
+        transform:
+            translateY(25px)
+            rotate(360deg);
+    }
+
+}
+
+
+/* =====================================================
+   SPARKLES
+===================================================== */
+
+.casino-sparkles span {
+    position: absolute;
+
+    color:
+        rgb(255, 255, 255);
+
+    opacity: 0;
+
+    animation:
+        casinoSparkle 4s ease-in-out infinite;
+}
+
+.casino-sparkles span:nth-child(1) {
+    left: 12%;
+    top: 24%;
+}
+
+.casino-sparkles span:nth-child(2) {
+    left: 31%;
+    top: 14%;
+    animation-delay: 1.2s;
+}
+
+.casino-sparkles span:nth-child(3) {
+    left: 58%;
+    top: 18%;
+    animation-delay: 2.4s;
+}
+
+.casino-sparkles span:nth-child(4) {
+    left: 82%;
+    top: 29%;
+    animation-delay: 0.7s;
+}
+
+.casino-sparkles span:nth-child(5) {
+    left: 89%;
+    top: 61%;
+    animation-delay: 1.8s;
+}
+
+.casino-sparkles span:nth-child(6) {
+    left: 67%;
+    top: 78%;
+    animation-delay: 3s;
+}
+
+.casino-sparkles span:nth-child(7) {
+    left: 37%;
+    top: 84%;
+    animation-delay: 1.5s;
+}
+
+.casino-sparkles span:nth-child(8) {
+    left: 14%;
+    top: 66%;
+    animation-delay: 2.7s;
+}
+
+@keyframes casinoSparkle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+
+}
+
+
+/* =====================================================
+   CASINO BUTTONS
+===================================================== */
+
+.casino-continue,
+.casino-back {
+    margin-top: 25px;
+
+    padding: 11px 20px;
+
+    border-radius: 999px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.2);
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    color:
+        rgba(255, 255, 255, 0.8);
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.casino-continue:hover,
+.casino-back:hover {
+    transform: translateY(-2px);
+
+    background:
+        rgba(255, 255, 255, 0.14);
+}
+
+.casino-back {
+    margin-top: 10px;
+
+    background: transparent;
+
+    border-color:
+        rgba(255, 255, 255, 0.1);
+
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+
+    .book-final-options {
+    position: absolute;
+    top: -28px;
+    right: 8px;
+
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+
+    z-index: 20;
+}
+    .casino-table {
+        width: 94vw;
+        height: 68vw;
+        min-height: 240px;
+    }
+
+    .casino-card {
+        width: 58px;
+        height: 82px;
+    }
+
+    .card-one {
+        animation-name: dealCardOneMobile;
+    }
+
+    .card-two {
+        animation-name: dealCardTwoMobile;
+    }
+
+    .card-three {
+        animation-name: dealCardThreeMobile;
+    }
+
+    .card-four {
+        animation-name: dealCardFourMobile;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .final-option-button {
+        min-width: 0;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+
+        background: white !important;
+        border: none !important;
+        box-shadow: none !important;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        cursor: pointer;
+
+        border-radius: 50%;
+    }
+
+}
+
+@keyframes dealCardOneMobile {
+
+    0%, 14% { opacity: 0; }
+
+    18%, 70% {
+        opacity: 1;
+        transform:
+            translate(-105px, -25px)
+            rotate(-8deg)
+            scale(0.9);
+    }
+
+    78%, 100% { opacity: 0; }
+
+}
+
+@keyframes dealCardTwoMobile {
+
+    0%, 20% { opacity: 0; }
+
+    24%, 70% {
+        opacity: 1;
+        transform:
+            translate(-35px, 15px)
+            rotate(-2deg)
+            scale(0.9);
+    }
+
+    78%, 100% { opacity: 0; }
+
+}
+
+@keyframes dealCardThreeMobile {
+
+    0%, 26% { opacity: 0; }
+
+    30%, 70% {
+        opacity: 1;
+        transform:
+            translate(35px, 15px)
+            rotate(2deg)
+            scale(0.9);
+    }
+
+    78%, 100% { opacity: 0; }
+
+}
+
+@keyframes dealCardFourMobile {
+
+    0%, 32% { opacity: 0; }
+
+    36%, 70% {
+        opacity: 1;
+        transform:
+            translate(105px, -25px)
+            rotate(8deg)
+            scale(0.9);
+    }
+
+    78%, 100% { opacity: 0; }
+
+}
+
+/* =========================================
+   PLAYING CARD DETAILS
+========================================= */
+
+/* Card corner information */
+
+.card-corner {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 18px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.card-corner.top-left {
+    top: 7px;
+    left: 7px;
+}
+
+.card-corner.bottom-right {
+    right: 7px;
+    bottom: 7px;
+
+    transform: rotate(180deg);
+}
+
+/* Rank */
+
+.card-rank {
+    font-size: 13px;
+}
+
+/* Small suit underneath the rank */
+
+.card-corner .card-suit {
+    margin-top: 2px;
+    font-size: 9px;
+}
+
+/* Large center suit */
+
+.card-center-suit {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    line-height: 1;
+
+    z-index: 2;
+}
+
+/* Hearts and diamonds */
+
+.card-one .card-rank,
+.card-one .card-suit,
+.card-one .card-center-suit,
+.card-three .card-rank,
+.card-three .card-suit,
+.card-three .card-center-suit {
+    color: #b52f4f;
+}
+
+/* Spades and clubs */
+
+.card-two .card-rank,
+.card-two .card-suit,
+.card-two .card-center-suit,
+.card-four .card-rank,
+.card-four .card-suit,
+.card-four .card-center-suit {
+    color: #171717;
+}
+
+/* =========================================
+   BLACKJACK BUTTON
+========================================= */
+
+.blackjack-option {
+    background: #1f6b45;
+    color: #ffffff;
+}
+
+.blackjack-option:hover {
+    background: #278454;
+    transform: translateY(-2px);
+}
+
+.blackjack-option:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   BLACKJACK TABLE
+========================================= */
+
+#blackjackScreen {
+    background: #071c14;
+}
+
+.blackjack-table {
+    position: relative;
+    width: min(900px, 94vw);
+    min-height: 650px;
+    margin: auto;
+    padding: 35px 30px;
+    border-radius: 35px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #12613e 0%,
+            #0b4b31 45%,
+            #073522 100%
+        );
+
+    border: 8px solid #b8954a;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45),
+        inset 0 0 40px rgba(0, 0, 0, 0.25);
+
+    color: white;
+    text-align: center;
+}
+
+
+/* Header */
+
+.blackjack-header {
+    margin-bottom: 25px;
+}
+
+.blackjack-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.blackjack-subtitle {
+    margin-top: 5px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: 0.7;
+}
+
+
+/* Hands */
+
+.blackjack-area {
+    margin: 25px auto;
+}
+
+.hand-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    opacity: 0.7;
+    margin-bottom: 12px;
+}
+
+.blackjack-cards {
+    min-height: 105px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.hand-score {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* Cards */
+
+.blackjack-card {
+    width: 65px;
+    height: 92px;
+    
+
+    background: #ffffff;
+    color: #111;
+
+    border-radius: 7px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 24px;
+    font-weight: 700;
+    font-family: Georgia, serif;
+
+    box-shadow: 0 5px 12px rgba(0,0,0,0.35);
+
+    animation: blackjackCardIn 0.25s ease;
+}
+
+.blackjack-card.red {
+    color: #b52a2a;
+}
+
+@keyframes blackjackCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) rotate(-4deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+
+/* Message */
+
+.blackjack-message {
+    min-height: 25px;
+
+    margin: 10px 0 18px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+
+/* Chips */
+
+.blackjack-chips {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+.blackjack-chip {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    border: 4px dashed white;
+
+    background: #222;
+    color: white;
+
+    font-weight: 800;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 8px rgba(0,0,0,0.35);
+
+    transition: 0.2s ease;
+}
+
+.blackjack-chip:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+
+/* Controls */
+
+.blackjack-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.blackjack-control {
+    min-width: 90px;
+
+    padding: 10px 15px;
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 7px;
+
+    background: rgba(0,0,0,0.3);
+    color: white;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.blackjack-control:hover:not(:disabled) {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+}
+
+.blackjack-control:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+/* Back button */
+
+.game-back-button {
+    margin-top: 25px;
+
+    border: none;
+    background: transparent;
+
+    color: rgba(255,255,255,0.7);
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.game-back-button:hover {
+    color: white;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .blackjack-table {
+        min-height: 570px;
+        padding: 25px 15px;
+        border-width: 5px;
+        border-radius: 25px;
+    }
+
+    .blackjack-title {
+        font-size: 24px;
+    }
+
+    .blackjack-card {
+        width: 52px;
+        height: 76px;
+        font-size: 20px;
+    }
+
+    .blackjack-chip {
+        width: 42px;
+        height: 42px;
+    }
+
+    .blackjack-control {
+        min-width: 75px;
+        padding: 9px 10px;
+    }
+}
+
+/* =========================================
+   BLACKJACK HIDDEN CARD
+========================================= */
+
+.blackjack-card.hidden-card {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 0.12) 1px,
+            transparent 1.5px
+        ),
+        #b85c78;
+
+    background-size: 12px 12px;
+
+    color: #fff;
+
+    border: 3px solid #f5dce3;
+
+    font-size: 26px;
+    font-weight: bold;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.3);
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   BLACKJACK DEAL ANIMATION
+========================================= */
+
+.blackjack-card {
+    opacity: 0;
+    transform: translate(-180px, -120px) rotate(-15deg) scale(0.8);
+}
+
+/* Card flying from the deck to the table */
+.blackjack-card.dealing {
+    animation: dealBlackjackCard 0.45s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes dealBlackjackCard {
+
+    0% {
+        opacity: 0;
+        transform: translate(-180px, -120px) rotate(-15deg) scale(0.8);
+    }
+
+    70% {
+        transform: translate(10px, -5px) rotate(2deg) scale(1.03);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
